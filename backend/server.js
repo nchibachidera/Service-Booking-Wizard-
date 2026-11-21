@@ -29,14 +29,27 @@ const app = express();
 
 app.disable("x-powered-by");
 
-// Behind a hosting proxy (Render, Railway and similar), set TRUST_PROXY=1 in the
-// environment so each visitor is counted by their own address, not the proxy's.
+// Behind a hosting proxy (Railway and similar), set TRUST_PROXY=1 so each
+// visitor is counted by their own address, not the proxy's.
 // Leave it unset on your own computer.
 if (process.env.TRUST_PROXY) {
     app.set("trust proxy", Number(process.env.TRUST_PROXY));
 }
 
-app.use(cors());
+// Comma-separated list of website addresses allowed to call this API from a browser.
+// Leave it unset on your own computer.
+const allowedOrigins = (process.env.CORS_ORIGIN || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+if (allowedOrigins.length === 0) {
+    console.warn(
+        "CORS_ORIGIN is not set, so any website can call this API from a browser."
+    );
+}
+
+app.use(cors(allowedOrigins.length > 0 ? { origin: allowedOrigins } : undefined));
 app.use("/api", apiLimiter);
 app.use(express.json({ limit: "20kb" }));
 
