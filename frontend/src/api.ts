@@ -9,8 +9,11 @@ import type {
   WorkingDay
 } from './types/admin';
 
-// Change this when the backend is deployed
-const API_URL = 'http://localhost:5000/api';
+// In production this comes from the VITE_API_URL setting on Vercel.
+// On your own computer it falls back to the local server.
+const API_URL = (
+  import.meta.env.VITE_API_URL ?? 'http://localhost:5000/api'
+).replace(/\/+$/, '');
 
 interface ApiService {
   id: number;
