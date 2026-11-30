@@ -77,10 +77,10 @@ export function Booking() {
             </span>
           </div>
 
-          <p className="mt-5 hidden text-[22px] font-semibold leading-snug tracking-[-0.02em] lg:block">
+          <p className="mt-5 text-[20px] font-semibold leading-snug tracking-[-0.02em] lg:text-[22px]">
             Book your visit
           </p>
-          <p className="mt-1.5 hidden text-[13px] leading-6 text-muted lg:block">
+          <p className="mt-1.5 text-[13px] leading-6 text-muted">
             Three quick steps. Takes about a minute.
           </p>
 
@@ -233,6 +233,15 @@ export function Booking() {
                 } />
             </div>
           )}
+
+          {/* Phone: provider link at the bottom of the page */}
+          <p className="mt-10 lg:hidden">
+            <Link
+              to="/admin/login"
+              className="rounded text-[12.5px] text-faint underline decoration-line underline-offset-2 transition-colors duration-150 ease-expo hover:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring">
+              Provider sign in
+            </Link>
+          </p>
         </main>
       </div>
 
